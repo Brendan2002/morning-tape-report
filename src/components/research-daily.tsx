@@ -70,7 +70,7 @@ export function DailyResearch({ etToday, error, snapshots }: { etToday: string; 
   return (
     <section className="space-y-4" aria-labelledby="daily-title">
       <h2 id="daily-title" className="group-header">Daily screen</h2>
-      <p className="text-sm text-muted-foreground">Automated daily check of public companies. Only companies whose base modeled value is at least {percent(DAILY_QUALIFYING_MARGIN)} above the observed price are listed; all values are recomputed here from each record's stated assumptions. {RESEARCH_DISCLAIMER}</p>
+      <p className="text-sm text-muted-foreground">Automated daily check of public companies. Only companies whose observed price is at least {Math.round(DAILY_QUALIFYING_MARGIN * 100)}% below the base modeled value are listed (margin of safety = (base modeled value − observed price) / base modeled value); all values are recomputed here from each record's stated assumptions. {RESEARCH_DISCLAIMER}</p>
       {error ? <p role="alert" className="text-sm font-medium">Daily screen unavailable — the data could not be loaded.</p>
         : !latest ? <p className="text-sm font-medium" role="status">Unavailable — no daily check has been recorded yet.</p>
         : <>

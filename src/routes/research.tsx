@@ -34,7 +34,7 @@ function StockResearch() {
   return (
     <div className="research-page space-y-10">
       <PageHeader title="Stock Research" subtitle={`Educational company research · snapshot checked ${RESEARCH_CHECKED}`} />
-      <p className="max-w-3xl text-base">A dated worked example of business fundamentals and valuation assumptions—not an exhaustive screen or investment recommendation. Reported history and hypothetical analyst scenarios are kept separate.</p>
+      <p className="max-w-3xl text-base">Educational company research in two parts: a daily screen, updated automatically and labelled with its own check date, and the original archival worked examples from November 27, 2026, which do not refresh. Neither is an exhaustive screen or an investment recommendation; reported history and hypothetical analyst scenarios are kept separate.</p>
       <DailyResearch {...daily} />
       <div className="border-t border-separator pt-8"><ResearchTable /></div>
       <div className="border-t border-separator pt-8"><ResearchCalculator /></div>
