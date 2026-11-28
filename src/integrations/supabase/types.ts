@@ -131,6 +131,36 @@ export type Database = {
         }
         Relationships: []
       }
+      stock_research_daily: {
+        Row: {
+          check_date: string
+          checked_at: string
+          companies: Json
+          coverage_note: string
+          market_as_of: string | null
+          screened_count: number
+          status: string
+        }
+        Insert: {
+          check_date: string
+          checked_at: string
+          companies?: Json
+          coverage_note: string
+          market_as_of?: string | null
+          screened_count: number
+          status: string
+        }
+        Update: {
+          check_date?: string
+          checked_at?: string
+          companies?: Json
+          coverage_note?: string
+          market_as_of?: string | null
+          screened_count?: number
+          status?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string

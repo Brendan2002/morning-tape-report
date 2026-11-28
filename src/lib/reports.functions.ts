@@ -52,3 +52,19 @@ export const getCalendarWeek = createServerFn({ method: "GET" }).handler(async (
   if (error) throw new Error("Calendar unavailable");
   return data ?? [];
 });
+
+export const getDailyResearch = createServerFn({ method: "GET" }).handler(async () => {
+  const { parseDailySnapshot } = await import("./research-daily");
+  const etToday = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+  try {
+    const { data, error } = await publicClient().from("stock_research_daily")
+      .select("check_date, checked_at, market_as_of, status, screened_count, coverage_note, companies")
+      .order("check_date", { ascending: false }).limit(30);
+    if (error) throw error;
+    const snapshots = (data ?? []).map(parseDailySnapshot).filter((s) => s !== null);
+    return { etToday, error: null as string | null, snapshots };
+  } catch (e) {
+    console.error("daily research read failed", e);
+    return { etToday, error: "Unavailable", snapshots: [] };
+  }
+});

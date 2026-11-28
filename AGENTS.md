@@ -25,3 +25,4 @@
 - Response security policy is defined in `src/lib/security-headers.ts` and applied by request middleware and the outer server entry — keeps normal and fallback error responses consistent without changing streaming, cookies or caching.
 - Stock Research uses a static, source-checked archival dataset and pure client-safe FCFE calculations; arbitrary tickers accept transient manual inputs only because current integrations do not supply appropriate fundamentals.
 - FCFE valuations discount five annual cash flows and terminal value with fixed company shares and no second debt deduction; historical metrics and hypothetical assumptions stay separate to keep calculations auditable.
+- Daily Stock Research reads `public.stock_research_daily` (public SELECT only; written solely by the authorized service-role research automation). Records are validated and valuations recomputed in `src/lib/research-daily.ts` — stored valuation numbers and non-https URLs are never trusted.
