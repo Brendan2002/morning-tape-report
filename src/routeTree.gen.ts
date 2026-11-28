@@ -21,6 +21,7 @@ import { Route as MarketsRouteImport } from './routes/markets'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as MoreRouteImport } from './routes/more'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ResearchRouteImport } from './routes/research'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SourcesRouteImport } from './routes/sources'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -89,6 +90,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResearchRoute = ResearchRouteImport.update({
+  id: '/research',
+  path: '/research',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
@@ -139,6 +145,7 @@ export interface FileRoutesByFullPath {
   '/mcp': typeof McpRoute
   '/more': typeof MoreRoute
   '/privacy': typeof PrivacyRoute
+  '/research': typeof ResearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sources': typeof SourcesRoute
   '/terms': typeof TermsRoute
@@ -160,6 +167,7 @@ export interface FileRoutesByTo {
   '/mcp': typeof McpRoute
   '/more': typeof MoreRoute
   '/privacy': typeof PrivacyRoute
+  '/research': typeof ResearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sources': typeof SourcesRoute
   '/terms': typeof TermsRoute
@@ -182,6 +190,7 @@ export interface FileRoutesById {
   '/mcp': typeof McpRoute
   '/more': typeof MoreRoute
   '/privacy': typeof PrivacyRoute
+  '/research': typeof ResearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sources': typeof SourcesRoute
   '/terms': typeof TermsRoute
@@ -205,6 +214,7 @@ export interface FileRouteTypes {
     | '/mcp'
     | '/more'
     | '/privacy'
+    | '/research'
     | '/sitemap.xml'
     | '/sources'
     | '/terms'
@@ -226,6 +236,7 @@ export interface FileRouteTypes {
     | '/mcp'
     | '/more'
     | '/privacy'
+    | '/research'
     | '/sitemap.xml'
     | '/sources'
     | '/terms'
@@ -247,6 +258,7 @@ export interface FileRouteTypes {
     | '/mcp'
     | '/more'
     | '/privacy'
+    | '/research'
     | '/sitemap.xml'
     | '/sources'
     | '/terms'
@@ -269,6 +281,7 @@ export interface RootRouteChildren {
   McpRoute: typeof McpRoute
   MoreRoute: typeof MoreRoute
   PrivacyRoute: typeof PrivacyRoute
+  ResearchRoute: typeof ResearchRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SourcesRoute: typeof SourcesRoute
   TermsRoute: typeof TermsRoute
@@ -364,6 +377,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/research': {
+      id: '/research'
+      path: '/research'
+      fullPath: '/research'
+      preLoaderRoute: typeof ResearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
@@ -429,6 +449,7 @@ const rootRouteChildren: RootRouteChildren = {
   McpRoute: McpRoute,
   MoreRoute: MoreRoute,
   PrivacyRoute: PrivacyRoute,
+  ResearchRoute: ResearchRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SourcesRoute: SourcesRoute,
   TermsRoute: TermsRoute,

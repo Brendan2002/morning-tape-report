@@ -21,7 +21,7 @@ export const Route = createFileRoute("/more")({
   component: More,
 });
 
-type To = "/calendar" | "/archive" | "/sources" | "/privacy" | "/terms" | "/accessibility" | "/contact" | "/watchlist" | "/login";
+type To = "/research" | "/calendar" | "/archive" | "/sources" | "/privacy" | "/terms" | "/accessibility" | "/contact" | "/watchlist" | "/login";
 function NavRow({ to, label, detail }: { to: To; label: string; detail?: string }) {
   return (
     <Link to={to} className="row row-action text-foreground no-underline">
@@ -40,6 +40,7 @@ function More() {
       <PageHeader title="More" />
       <div className="space-y-8">
         <Group label="Browse">
+          <NavRow to="/research" label="Stock Research" />
           <NavRow to="/calendar" label="Calendar" detail="Next 7 days" />
           <NavRow to="/archive" label="Archive" />
           <NavRow to="/sources" label="Sources" />

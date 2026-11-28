@@ -23,3 +23,5 @@
 - Mobile (<768px) uses one DOM with responsive classes plus mobile-only chrome in `src/components/mobile.tsx` (tab bar, key strip, section control, More page at `/more`) — avoids separate mobile routes and keeps SSR content identical for crawlers.
 - Page-level horizontal overflow is suppressed with `overflow-x: clip` (not `hidden`) on html/body — `hidden` creates a scroll container that breaks sticky headers and window scroll listeners.
 - Response security policy is defined in `src/lib/security-headers.ts` and applied by request middleware and the outer server entry — keeps normal and fallback error responses consistent without changing streaming, cookies or caching.
+- Stock Research uses a static, source-checked archival dataset and pure client-safe FCFE calculations; arbitrary tickers accept transient manual inputs only because current integrations do not supply appropriate fundamentals.
+- FCFE valuations discount five annual cash flows and terminal value with fixed company shares and no second debt deduction; historical metrics and hypothetical assumptions stay separate to keep calculations auditable.

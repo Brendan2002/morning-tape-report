@@ -87,6 +87,7 @@ function RootShell({ children }: { children: ReactNode }) {
 const NAV = [
   { to: "/", label: "Today" },
   { to: "/markets", label: "Markets" },
+  { to: "/research", label: "Stock Research" },
   { to: "/macro", label: "Macro & Rates" },
   { to: "/dairy", label: "Dairy & Feed" },
   { to: "/calendar", label: "Calendar" },
