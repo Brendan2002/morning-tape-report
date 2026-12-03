@@ -27,6 +27,7 @@ export type Database = {
           region: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           actual?: string | null
           created_at?: string
@@ -69,6 +70,7 @@ export type Database = {
           status: string
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description: string
@@ -108,16 +110,17 @@ export type Database = {
           headline: string
           id: string
           report_date: string
-          sources: Json
+          sources: NonNullable<Json>
           summary: string
         }
+        ComputedFields: never
         Insert: {
           body_md?: string
           created_at?: string
           headline: string
           id?: string
           report_date: string
-          sources?: Json
+          sources?: NonNullable<Json>
           summary?: string
         }
         Update: {
@@ -126,7 +129,7 @@ export type Database = {
           headline?: string
           id?: string
           report_date?: string
-          sources?: Json
+          sources?: NonNullable<Json>
           summary?: string
         }
         Relationships: []
@@ -135,16 +138,17 @@ export type Database = {
         Row: {
           check_date: string
           checked_at: string
-          companies: Json
+          companies: NonNullable<Json>
           coverage_note: string
           market_as_of: string | null
           screened_count: number
           status: string
         }
+        ComputedFields: never
         Insert: {
           check_date: string
           checked_at: string
-          companies?: Json
+          companies?: NonNullable<Json>
           coverage_note: string
           market_as_of?: string | null
           screened_count: number
@@ -153,11 +157,57 @@ export type Database = {
         Update: {
           check_date?: string
           checked_at?: string
-          companies?: Json
+          companies?: NonNullable<Json>
           coverage_note?: string
           market_as_of?: string | null
           screened_count?: number
           status?: string
+        }
+        Relationships: []
+      }
+      stock_research_runs: {
+        Row: {
+          attempt: number
+          check_date: string
+          details: NonNullable<Json>
+          error: string | null
+          finished_at: string | null
+          id: string
+          outcome: string
+          qualifying_count: number | null
+          row_written: boolean
+          runner: string
+          screened_count: number | null
+          started_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempt?: number
+          check_date: string
+          details?: NonNullable<Json>
+          error?: string | null
+          finished_at?: string | null
+          id?: string
+          outcome: string
+          qualifying_count?: number | null
+          row_written?: boolean
+          runner?: string
+          screened_count?: number | null
+          started_at?: string
+        }
+        Update: {
+          attempt?: number
+          check_date?: string
+          details?: NonNullable<Json>
+          error?: string | null
+          finished_at?: string | null
+          id?: string
+          outcome?: string
+          qualifying_count?: number | null
+          row_written?: boolean
+          runner?: string
+          screened_count?: number | null
+          started_at?: string
         }
         Relationships: []
       }
@@ -167,6 +217,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -186,6 +237,7 @@ export type Database = {
           note: string | null
           symbol: string
         }
+        ComputedFields: never
         Insert: {
           added_at?: string
           id?: string

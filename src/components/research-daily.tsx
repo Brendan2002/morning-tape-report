@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { fmt } from "@/components/tape";
 import { RESEARCH_DISCLAIMER } from "@/lib/research-data";
-import { DAILY_QUALIFYING_MARGIN, type DailySnapshot } from "@/lib/research-daily";
+import { DAILY_QUALIFYING_MARGIN, NO_CHECK_MESSAGE, UNSUCCESSFUL_RUN_MESSAGE, completedZeroMessage, dailyHistoryOptions, dailyOptionLabel, type DailySnapshot } from "@/lib/research-daily";
 import { calculateDcf, discountLabel, valuationDiscount } from "@/lib/research-valuation";
 import { percent, usd } from "./research-calculation";
 import { ResearchDetail } from "./research-detail";
@@ -27,9 +27,9 @@ function SnapshotView({ snap, margin, label }: { snap: DailySnapshot; margin: nu
       </dl>
       <p className="text-sm text-muted-foreground">Coverage: {snap.coverageNote}</p>
       {snap.status === "unavailable" ? (
-        <p className="text-sm font-medium" role="status">Unavailable — no reliable screen could be completed for this date.</p>
+        <p className="text-sm font-bold" role="status">{UNSUCCESSFUL_RUN_MESSAGE}</p>
       ) : snap.companies.length === 0 ? (
-        <p className="text-sm font-medium" role="status">Screen completed: no companies met the {percent(DAILY_QUALIFYING_MARGIN)} base modeled discount.</p>
+        <p className="text-sm font-medium" role="status">{completedZeroMessage(snap)}</p>
       ) : (
         <ul className="group" aria-label={`Companies meeting the ${percent(DAILY_QUALIFYING_MARGIN)} base modeled discount on ${snap.checkDate}`}>
           {snap.companies.map((c) => {
@@ -65,8 +65,8 @@ export function DailyResearch({ etToday, error, snapshots }: { etToday: string; 
   const margin = Number.isFinite(parsed) && parsed >= 0 && parsed < 1 ? parsed : null;
   const latest = snapshots[0];
   const lastComplete = snapshots.find((s) => s.status === "complete");
-  const history = snapshots.filter((s) => s !== latest);
-  const picked = history.find((s) => s.checkDate === historyDate);
+  const history = dailyHistoryOptions(snapshots, etToday).filter((o) => o.snapshot !== latest);
+  const picked = history.find((o) => o.date === historyDate);
   return (
     <section className="space-y-4" aria-labelledby="daily-title">
       <h2 id="daily-title" className="group-header">Daily screen</h2>
@@ -82,8 +82,8 @@ export function DailyResearch({ etToday, error, snapshots }: { etToday: string; 
           )}
           {history.length > 0 && (
             <div className="space-y-3 border-t border-separator pt-4">
-              <label className="block max-w-xs space-y-1 text-sm">Earlier daily checks<select aria-label="Earlier daily checks" className="field" value={historyDate} onChange={(e) => setHistoryDate(e.target.value)}><option value="">Select a date</option>{history.map((s) => <option key={s.checkDate} value={s.checkDate}>{s.checkDate} · {s.status === "complete" ? "complete" : "unavailable"}</option>)}</select></label>
-              {picked && <SnapshotView key={picked.checkDate} snap={picked} margin={margin} label="Historical check date (ET)" />}
+              <label className="block max-w-xs space-y-1 text-sm">Earlier daily checks<select aria-label="Earlier daily checks" className="field" value={historyDate} onChange={(e) => setHistoryDate(e.target.value)}><option value="">Select a date</option>{history.map((o) => <option key={o.date} value={o.date}>{dailyOptionLabel(o)}</option>)}</select></label>
+              {picked && (picked.snapshot ? <SnapshotView key={picked.date} snap={picked.snapshot} margin={margin} label="Historical check date (ET)" /> : <p className="text-sm font-medium" role="status">{picked.date}: {NO_CHECK_MESSAGE}</p>)}
             </div>
           )}
         </>}

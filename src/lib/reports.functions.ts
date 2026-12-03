@@ -59,7 +59,7 @@ export const getDailyResearch = createServerFn({ method: "GET" }).handler(async 
   try {
     const { data, error } = await publicClient().from("stock_research_daily")
       .select("check_date, checked_at, market_as_of, status, screened_count, coverage_note, companies")
-      .order("check_date", { ascending: false }).limit(30);
+      .order("check_date", { ascending: false }).limit(400);
     if (error) throw error;
     const snapshots = (data ?? []).map(parseDailySnapshot).filter((s) => s !== null);
     return { etToday, error: null as string | null, snapshots };

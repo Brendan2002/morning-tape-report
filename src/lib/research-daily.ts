@@ -73,3 +73,41 @@ export function parseDailySnapshot(row: DailySnapshotRow): DailySnapshot | null 
     screenedCount: Math.max(0, Math.trunc(row.screened_count)), coverageNote: row.coverage_note.slice(0, 1000),
     companies, rejected: row.status === "complete" ? raw.length - valid.length : 0 };
 }
+
+export const UNSUCCESSFUL_RUN_MESSAGE = "Unsuccessful run: no screen was completed for this date. Results are unavailable.";
+export const NO_CHECK_MESSAGE = "No check was recorded for this date; the research run did not complete or was not saved.";
+
+/** Dropdown label for a recorded check. */
+export function dailyStatusLabel(s: DailySnapshot) {
+  return s.status === "complete" ? `complete · ${s.screenedCount} screened · ${s.companies.length} qualifying` : "unsuccessful run";
+}
+export function dailyOptionLabel(o: DailyHistoryOption) {
+  return `${o.date} · ${o.snapshot ? dailyStatusLabel(o.snapshot) : "no check recorded"}`;
+}
+export function completedZeroMessage(s: DailySnapshot) {
+  return `Screen completed: no companies met the ${(DAILY_QUALIFYING_MARGIN * 100).toFixed(2)}% base modeled discount. ${s.screenedCount} companies were screened.`;
+}
+
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const DAY_MS = 86_400_000;
+/** ET calendar dates (YYYY-MM-DD) from the oldest loaded check through etToday that have no recorded check. */
+export function missingCheckDates(checkDates: string[], etToday: string): string[] {
+  const have = new Set(checkDates.filter((d) => DATE_RE.test(d)));
+  if (have.size === 0 || !DATE_RE.test(etToday)) return [];
+  const oldest = [...have].sort()[0]!;
+  const end = Date.parse(`${etToday}T00:00:00Z`);
+  const out: string[] = [];
+  for (let t = Date.parse(`${oldest}T00:00:00Z`); t <= end; t += DAY_MS) {
+    const d = new Date(t).toISOString().slice(0, 10);
+    if (!have.has(d)) out.push(d);
+  }
+  return out;
+}
+
+export interface DailyHistoryOption { date: string; snapshot: DailySnapshot | null }
+/** Recorded checks plus dates with no check, newest first. */
+export function dailyHistoryOptions(snapshots: DailySnapshot[], etToday: string): DailyHistoryOption[] {
+  const rows: DailyHistoryOption[] = snapshots.map((s) => ({ date: s.checkDate, snapshot: s }));
+  const gaps: DailyHistoryOption[] = missingCheckDates(snapshots.map((s) => s.checkDate), etToday).map((date) => ({ date, snapshot: null }));
+  return [...rows, ...gaps].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+}
